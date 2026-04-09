@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bestiák — 2.2 Munkaügyi Főfelügyelőség</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --surface: #ebe1ce;
+      --paper: #faf6ef;
+      --text: #2b2115;
+      --muted: #7f6b4f;
+      --accent: #7b3416;
+      --border: #cdbb9e;
+      --shadow: 0 10px 30px rgba(54, 36, 16, 0.12);
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-body: 'Cormorant Garamond', Georgia, serif;
+      --text-xs: clamp(0.8rem, 0.76rem + 0.2vw, 0.92rem);
+      --text-sm: clamp(0.95rem, 0.88rem + 0.2vw, 1.05rem);
+      --text-base: clamp(1.2rem, 1.08rem + 0.25vw, 1.34rem);
+      --text-lg: clamp(1.5rem, 1.2rem + 0.7vw, 1.9rem);
+      --text-xl: clamp(2rem, 1.6rem + 1vw, 2.7rem);
+      --space-2: .5rem;
+      --space-3: .75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --radius: .35rem;
+      --content: 720px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #18130f;
+      --surface: #221b14;
+      --paper: #1d1712;
+      --text: #eadfc9;
+      --muted: #b49b79;
+      --accent: #d68a57;
+      --border: #403124;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, rgba(255,255,255,.22), transparent 30%), var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { max-width: 100%; display: block; height: auto; }
+    a { color: inherit; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+    }
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+      z-index: 999;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: .5rem .8rem;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 50;
+      border: 1px solid var(--border);
+      background: rgba(250,246,239,.84);
+      color: var(--text);
+      backdrop-filter: blur(4px);
+      border-radius: 999px;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      font-size: 1rem;
+    }
+    [data-theme="dark"] .theme-toggle {
+      background: rgba(29,23,18,.82);
+    }
+
+    .topband {
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
+      text-align: center;
+      padding: .9rem 1rem;
+      font-family: var(--font-display);
+      font-size: var(--text-xs);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .page {
+      max-width: var(--content);
+      margin: 0 auto;
+      padding: var(--space-16) var(--space-6) var(--space-12);
+    }
+
+    .chapter-meta {
+      text-align: center;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-family: var(--font-display);
+      font-size: var(--text-xs);
+      margin-bottom: var(--space-3);
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: var(--space-6) 0 var(--space-10);
+      color: var(--border);
+    }
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      height: 1px;
+      background: currentColor;
+      flex: 1;
+    }
+    .ornament span {
+      color: var(--accent);
+      font-family: var(--font-display);
+    }
+
+    .chapter {
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      border: 1px solid color-mix(in srgb, var(--border) 74%, transparent);
+      box-shadow: var(--shadow);
+      padding: clamp(1.2rem, 1rem + 1vw, 2.5rem);
+    }
+
+    .chapter p {
+      margin: 0 0 var(--space-6);
+    }
+
+    .chapter p.first::first-letter {
+      float: left;
+      font-family: var(--font-display);
+      font-size: 4.5em;
+      line-height: .78;
+      padding-right: .08em;
+      margin-top: .06em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .chapter strong {
+      color: var(--accent);
+      letter-spacing: .03em;
+      font-weight: 700;
+    }
+
+    .dialogue {
+      display: block;
+      position: relative;
+      padding-left: 1.9rem;
+      font-style: italic;
+      color: color-mix(in srgb, var(--text) 86%, var(--accent));
+      margin-bottom: .35rem;
+    }
+    .dialogue::before {
+      content: "—";
+      position: absolute;
+      left: .45rem;
+      top: 0;
+      color: var(--accent);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    blockquote {
+      margin: 0 0 var(--space-6);
+      padding: 1rem 1.2rem 1rem 1.35rem;
+      border-left: 2px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 45%, transparent);
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .scene-break {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      margin: var(--space-10) 0;
+      color: var(--border);
+      letter-spacing: .4em;
+      font-size: .85rem;
+    }
+    .scene-break::before,
+    .scene-break::after {
+      content: "";
+      width: 2.6rem;
+      height: 1px;
+      background: currentColor;
+    }
+
+    figure.illusztracio {
+      margin: var(--space-10) auto;
+    }
+    figure.illusztracio.portrait {
+      max-width: 400px;
+    }
+    figure.illusztracio.landscape {
+      max-width: 100%;
+    }
+    figure.illusztracio img {
+      width: 100%;
+      border-radius: var(--radius);
+      border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+      box-shadow: var(--shadow);
+      filter: sepia(.16) saturate(.95) contrast(1.03);
+    }
+    figure.illusztracio figcaption {
+      margin-top: .75rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: var(--text-xs);
+      letter-spacing: .04em;
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-family: var(--font-display);
+      font-size: var(--text-xs);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 1.3rem 1rem 2rem;
+    }
+
+    @media (max-width: 640px) {
+      .page { padding: 4.5rem 1rem 2rem; }
+      .chapter { padding: 1rem; }
+      .chapter p.first::first-letter { font-size: 3.8em; }
+      .dialogue { padding-left: 1.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ugrás a tartalomhoz</a>
+  <button class="theme-toggle" data-theme-toggle aria-label="Téma váltása">☾</button>
+
+  <header class="topband">Bestiák · Politikai állatmese</header>
+
+  <main id="main-content" class="page">
+    <div class="chapter-meta">Második fejezet</div>
+    <h1>2.2 Munkaügyi Főfelügyelőség</h1>
+    <div class="ornament"><span>✦</span></div>
+
+    <article class="chapter">
+      <p class="first">A Munkaügyi Főfelügyelőség épülete úgy nézett ki, mint egy rosszul öregedő torta. Évtizedekkel ezelőtt rózsaszín márvánnyal burkolták, ami mára olyan színűvé szürkült, mint a romlott párizsi. A lépcső repedezett, a korlát lötyög, de legalább van mibe kapaszkodni a zuhanás előtt.</p>
+
+      <p>Az első emeleti üvegajtón fekete tábla hirdette az igét: „Teljesítmény-Alapú Hatékonysági Főosztály”. Mellette egy kockás papíron, celluxszal felragasztva a valóság: „Ügyintézés: kedd, csütörtök 8:00–12:00.”</p>
+
+      <p>Tyúk már negyed nyolckor ott toporgott. Tollai fakóak, de gondosan elrendezve – a szegénység is lehet ápolt. Nyakában a tojásüzem kulcsa lógott, mint egy talizmán. Kezében műanyag irattartó, benne az élete papíron.</p>
+
+      <!-- 1. kép a DOCX szerint: Tyúk -->
+      <figure class="illusztracio portrait">
+        <img src="./kepek/munkaugyi-1.png" alt="Tyúk, a tojásüzem tulajdonosa" width="900" height="900" loading="lazy" decoding="async">
+        <figcaption>Tyúk — a 7-es körzet tojásüzemének gazdája</figcaption>
+      </figure>
+
+      <p>Nem volt egyedül. Előtte már négyen várakoztak. Két Bivaly, akik úgy néztek ki, mint akik most jöttek a szántásból, egy Kecske, akinek a kabátja tisztább volt, mint a tekintete, és egy fiatalabb Tyúk. Mind szorongatták a papírjaikat, mintha azok megvédhetnék őket a hivataltól.</p>
+
+      <p><span class="dialogue">Pontosan nyolckor nyitnak – suttogta a fiatalabb Tyúk. – A Nagy Játék miatt most minden pontosan működik.</span></p>
+
+      <p>Tyúk bólintott, de nem szólt. <em>Persze. Pontosan. Mint a nyaktiló.</em></p>
+
+      <p>Harminchat éve vezette a kisvállalkozását. Tojás, csomagolás, szállítás. Régen nyolc segédje volt, most három. Nem azért, mert nem volt munka, hanem mert a munka nem fizette ki a bestiát. A költségek nőttek, az árak maradtak, a haszon meg elpárolgott, mint a reggeli harmat.</p>
+
+      <p>Nyolc óra tíz perckor kinyílt az ajtó.</p>
+
+      <p>Egy Hangya-portás állt ott. Fekete-szürke csíkos öltöny, a zsebében több toll, mint amennyi foga. Rájuk se nézett. A telefonján beszélt.</p>
+
+      <p><span class="dialogue">Igen, értem. Ma is. Persze. – Intett a fejével befelé. – Sorszámot kell húzni. Belül, jobbra.</span></p>
+
+      <p>A csorda megindult.</p>
+
+      <p>A belső tér meglepően modern volt a külsőhöz képest. Csillogó padló, friss festés szaga, üveg és fém. A falakon a Nagy Játék plakátjai, a <strong>SÁRKÁNY</strong>-logóval.</p>
+
+      <blockquote>„TELJESÍTMÉNY = JUTALOM” — hirdette az egyik. „PONTOK = JÖVŐ” — hazudta a másik.</blockquote>
+
+      <p>A sorszámosztó gép mellett újabb tábla: „Új Eljárásrend! Kérjük, figyelmesen olvassa el a tájékoztatót!” A tájékoztató egy harmincoldalas füzet, apró betűkkel, amiket csak nagyítóval vagy mikroszkóppal lehetne elolvasni.</p>
+
+      <p>Tyúk a hatos sorszámot húzta. Az ötös valahogy kimaradt. Vagy a gép hibázott, vagy valaki előre lefoglalta a szerencse számát.</p>
+
+      <p>Leült. Próbálta olvasni a tájékoztatót.</p>
+
+      <blockquote>„A Pontalapú Teljesítmény-fokozó Támogatási Rendszer (PTTR) alprogramja az Üzemkonszolidációs Hitelkeret (ÜKH)… ”</blockquote>
+
+      <p>A mondatok összefolytak. Bürokratikus halandzsa. Úgy volt megírva, hogy érezd: túl hülye vagy hozzá.</p>
+
+      <p>A kijelzőn megjelent az egyes szám.</p>
+
+      <p>A pult mögött két egyforma Hangya ült. Merev arcok, üveges tekintetek.</p>
+
+      <!-- 2. kép a DOCX szerint: Hangyák -->
+      <figure class="illusztracio landscape">
+        <img src="./kepek/munkaugyi-2.png" alt="Két Hangya ügyintéző az irodában" width="1200" height="686" loading="lazy" decoding="async">
+        <figcaption>A pult mögött két egyforma Hangya ült</figcaption>
+      </figure>
+
+      <p><span class="dialogue">Sorszám? – kérdezte a rózsaszínbe öltözött.</span></p>
+
+      <p><span class="dialogue">Egy – lépett elő a Bivaly, gyűrögetve a sapkáját. Széles válla alig fért el a pult előtt, de a hangja annál kisebb. – A Mezőgazdasági Támogatást szeretném…</span></p>
+
+      <p><span class="dialogue">Nincs – vágta rá a Hangya, és a monitorját nézte. – Hatékonysági Fejlesztési Programra pályázhat.</span></p>
+
+      <p><span class="dialogue">De a földem…</span></p>
+
+      <p><span class="dialogue">Hatékonysági Fejlesztés. Új szabályzat. Pontalapú. Ott a tájékoztató, tud olvasni? Következő!</span></p>
+
+      <p>Nyolc másodperc. Ennyi volt egy élet reménye.</p>
+
+      <p>A másik Bivaly, a Kecske és a fiatal Tyúk ugyanígy jártak. „Új szabályzat.” „Nincs keret.” „Rossz űrlap.”</p>
+
+      <p>A Szolgák szeme üressé szürkült. Nem voltak dühösek, csak tehetetlenek.</p>
+
+      <p><span class="dialogue">De mikor lehet jelentkezni? – lépett vissza az első Bivaly.</span></p>
+
+      <p><span class="dialogue">Május elseje előtt nem – mondta a Hangya unottan. – Új ciklus. Új papírok.</span></p>
+
+      <!-- 3. kép a DOCX szerint: Bivaly -->
+      <figure class="illusztracio portrait">
+        <img src="./kepek/munkaugyi-3.png" alt="Bivaly, aki sapkáját gyűrögeti" width="700" height="1042" loading="lazy" decoding="async">
+        <figcaption>A Bivaly — széles váll, elvékonyodó remény</figcaption>
+      </figure>
+
+      <p><span class="dialogue">De hát… az három hét múlva! Addig éhen halunk!</span></p>
+
+      <p><span class="dialogue">Abban nem tudok segíteni – mondta a Hangya. – Következő!</span></p>
+
+      <p>Az ötös számot hívták. Senki sem jelentkezett.</p>
+
+      <p>Tyúk összeszedte magát. <em>Május elseje. Talán kibírjuk. És ha elmondom, hogy harminchat éve…</em></p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>A padló hirtelen megremegett. Az üvegajtó nem kinyílt, hanem kivágódott.</p>
+
+      <p>Vaddisznó rontott be. Nem belépett, hanem betört. Úgy közlekedett, mint aki nem csak a minisztériumot, de a terem levegőjét is most vette meg. Testre szabott öltöny, ami alig bírta el az izmait. Feje barna, agyarai fehérek.</p>
+
+      <p><span class="dialogue">Teljesítmény-Optimalizáló Társaság – mondta hangosan. – Foglalt időpontom van.</span></p>
+
+      <p>A két Hangya egyszerre ugrott fel, mint akiket áramütés ért.</p>
+
+      <p><span class="dialogue">Természetesen! Vártuk már! Az igazgató úr fogadja! Kávét?</span></p>
+
+      <!-- 4. kép a DOCX szerint: Vaddisznó -->
+      <figure class="illusztracio portrait">
+        <img src="./kepek/munkaugyi-4.png" alt="Vaddisznó elegáns öltönyben, szerződésekkel" width="900" height="900" loading="lazy" decoding="async">
+        <figcaption>Vaddisznó — a soron kívüliség maga</figcaption>
+      </figure>
+
+      <p><span class="dialogue">Nem. Intézzük gyorsan.</span></p>
+
+      <p>Átviharzott a várakozókon, fel a lépcsőn. Senkire se nézett. Számára mindenki más csak a bútorzat részének számított.</p>
+
+      <p><span class="dialogue">Hatos! – szólt a zöldruhás Hangya.</span></p>
+
+      <p>Tyúk odalépett.</p>
+
+      <p><span class="dialogue">Tyúk vagyok. A 7-es körzetből. Tojásüzem. Támogatásra jöttem.</span></p>
+
+      <p><span class="dialogue">Támogatás nincs.</span></p>
+
+      <p><span class="dialogue">Dehogy nincs. Itt a hirdetmény.</span></p>
+
+      <p><span class="dialogue">Az a régi. Az új a Teljesítmény-Alapú Hitelprogram. TAH. Május elsején indul.</span></p>
+
+      <p><span class="dialogue">De nekem most kell! A <strong>SÁRKÁNY</strong> azt mondta, aki többet dolgozik…</span></p>
+
+      <p>A <strong>SÁRKÁNY</strong> említése hatott. A Hangya pislogott egyet a műszempilláival.</p>
+
+      <p><span class="dialogue">Várjon itt.</span></p>
+
+      <p>Eltűnt hátul. Tyúk várt. A többiek már elmentek. Egyedül maradt a csillogó kövön.</p>
+
+      <p>Fentről nevetés hallatszott. Vaddisznó nevetése. Aztán egy másik Hangya hölgy jött le. Elegánsabb, a kitűzőjén „Tanácsos” felirat.</p>
+
+      <p><span class="dialogue">Jöjjön. A Főfelügyelő úr fogadja.</span></p>
+
+      <p>Tyúk felment. Az emelet pazar. Szőnyegek, festmények. Itt csapódott ki a pénz, amit a lenti felújításból kispóroltak.</p>
+
+      <p>Az irodában üveglapos íróasztal, krómozott lábai tükörként verték vissza a fényt. A mélyzöld bársony fotelek inkább egy szállodai lakosztályhoz illettek. A Főfelügyelő úr – szintén Hangya, csak kövérebb – hellyel kínálta.</p>
+
+      <p><span class="dialogue">Hallom, érti a rendszert – mondta mosolyogva. – Dolgozni akar. Ez dicséretes.</span></p>
+
+      <p><span class="dialogue">Támogatás kellene a gépekre – mondta Tyúk.</span></p>
+
+      <p>A Főfelügyelő megrázta a fejét.</p>
+
+      <p><span class="dialogue">Nem támogatás. Hitel. De nem akárkinek. Nézze.</span></p>
+
+      <p>Kinyitott egy mappát. Térképek.</p>
+
+      <p><span class="dialogue">Belvárosi-Zóna Fejlesztési Projekt. Vaddisznó úr konzorciuma. Integráció. Hatékonyság.</span></p>
+
+      <p>Tyúk nézte a térképet. A piros vonalak mindent bekebeleztek.</p>
+
+      <p><span class="dialogue">De ez… ez az én üzemem helye!</span></p>
+
+      <p><span class="dialogue">Pontosan – bólintott a Hangya. – A kisműhelyek ideje lejárt. Ami hatékony, az nagy. Ez a volumenkoefficiens törvénye.</span></p>
+
+      <p><span class="dialogue">És velem mi lesz?</span></p>
+
+      <p><span class="dialogue">Eladhatja. Vagy felvehet hitelt. <em>Amit úgysem tud visszafizetni, és akkor végrehajtjuk.</em></span></p>
+
+      <p>Tyúk megértette. Ez nem segítség. Ez ítélet.</p>
+
+      <p><span class="dialogue">Köszönöm – mondta, és felállt. A lába remegett.</span></p>
+
+      <p>Kifelé menet az ajtóban majdnem összeütközött valakivel.</p>
+
+      <p>Görény volt. Elegáns, hullámos mozgás, pasztellkék nyakkendő. Illata drága kölnit sejtetett, de alatta ott lappangott az a jellegzetes, édeskés ragadozószag.</p>
+
+      <!-- 5. kép a DOCX szerint: Görény -->
+      <figure class="illusztracio portrait">
+        <img src="./kepek/munkaugyi-5.png" alt="Görény elegáns öltönyben, dossziéval a kezében" width="900" height="900" loading="lazy" decoding="async">
+        <figcaption>Görény — a rendszer finommodorú ragadozója</figcaption>
+      </figure>
+
+      <p><span class="dialogue">Főtanácsos úr! – szólt hátra. Aztán Tyúkra nézett. Végigmérte, mint a piaci árut. – Kisműhely?</span></p>
+
+      <p>Tyúk bólintott.</p>
+
+      <p>Görény elmosolyodott. Az a fajta mosoly, amitől a bestia ösztönösen hátrébb lép.</p>
+
+      <p><span class="dialogue">Nehéz idők, igaz? De ez az élet rendje. A nagy hal megeszi a kicsit. Vagyis… a nagy emlős a kis madarat. – Közelebb hajolt. – Ne aggódjon. A rendszerben mindenkinek jut szerep. Valamilyen szerep.</span></p>
+
+      <p>Bement.</p>
+
+      <div class="scene-break">✦</div>
+
+      <p>Tyúk kilépett az utcára. A nap sütött, de ő fázott.</p>
+
+      <p>A felújított épület ablakai mögött már döntöttek. Akié a szabályalkotás joga, azé a rendszer haszna.</p>
+
+      <p>Tyúk visszanézett. Az üvegajtón át még látta, ahogy Görény és Vaddisznó kezet fognak.</p>
+
+      <p>Elindult. A léptei súlyosak. De valami megváltozott benne. A megaláztatás helyét átvette valami más. Valami keményebb.</p>
+
+      <p>A düh, mint egy apró kályha, fűteni kezdte belülről. Már nem fázott.</p>
+
+      <p><em>— Meglátjuk —</em> gondolta.</p>
+    </article>
+  </main>
+
+  <footer>Bestiák · 2.2 fejezet</footer>
+
+  <script>
+    (function () {
+      const btn = document.querySelector('[data-theme-toggle]');
+      const root = document.documentElement;
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      btn.textContent = theme === 'dark' ? '☀' : '☾';
+      btn.addEventListener('click', function () {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        btn.textContent = theme === 'dark' ? '☀' : '☾';
+      });
+    })();
+  </script>
+</body>
+</html>
